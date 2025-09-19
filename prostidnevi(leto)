@@ -1,0 +1,17 @@
+import requests
+import datetime
+
+
+
+def prosti_dnevi(leto):
+    delovci = 0
+    
+    klic = requests.get(f"https://date.nager.at/api/v3/publicholidays/{leto}/AT").json()
+    for k in klic:
+        print(k)
+        dat = k.get("date").split("-")
+        weekDAY = datetime.datetime(int(dat[0]),int(Dat[1]),int[2]),weekday()
+        if weekDAY < 5:
+            delovci += 1
+    return delovci
+print(prosti_dnevi(2026))
